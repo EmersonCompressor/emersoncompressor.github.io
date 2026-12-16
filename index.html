@@ -262,12 +262,14 @@ header .btn{min-height:44px;padding:0 18px}
 <!-- ===== ماژول ۸: برندها ===== -->
 <style>
 #brands{padding:72px 0;background:var(--soft)}
-.br{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(min-width:760px){.br{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.br div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px 18px;display:flex;align-items:center;justify-content:flex-start;gap:12px;font:600 19px/1.3 "Helvetica Neue",Arial,sans-serif;color:var(--ink);transition:border-color .2s}
-.br div:hover{border-color:var(--cu)}
-.br i{width:10px;height:10px;border-radius:2px;background:var(--cu);flex:none}
-.br small{display:block;font:500 13.5px/1.4 "Helvetica Neue",Arial,sans-serif;color:var(--mute);margin-top:4px}
-.br span{text-align:left}
+.br{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}@media(min-width:760px){.br{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1080px){.br{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.br article{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .2s}
+.br article:hover{border-color:var(--cu)}
+.br header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;position:static;background:none;border:0;color:var(--ink)}
+.br b{font:700 21px/1.3 "Helvetica Neue",Arial,sans-serif}
+.br em{font-style:normal;font-size:13.5px;color:var(--cu);font-weight:600}
+.br small{display:block;font:600 13.5px/1.5 "Helvetica Neue",Arial,sans-serif;color:var(--mute);margin:6px 0 12px;text-align:right}
+.br p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.9}
 </style>
 <section id="brands">
   <div class="wrap">
@@ -379,7 +381,14 @@ const services=['تعمیر کمپرسور سمی‌هرمتیک','سیم‌پی
 const who=['سردخانه بالای صفر','سردخانه زیر صفر','تونل انجماد','صنایع غذایی و لبنی','چیلر صنعتی'];
 const rules=['اعلام هزینه پیش از تعمیر','تست پیش از تحویل'];
 const signs=['استارت نزدن کمپرسور','پریدن مکرر اورلود یا کلید','صدای ضربه (تق‌تق)','داغ کردن بیش از حد بدنه','آمپر بالا','پایین نیامدن دمای سردخانه','افت روغن در سایت گلاس','روغن‌زدگی از اتصالات','بوی سوختگی از ترمینال باکس'];
-const brands=[['Bitzer','Ecoline · Octagon'],['Copeland','Discus · Copelametic · Scroll ZB/ZF'],['Danfoss','MTZ · NTZ · SZ'],['Bock','HG · HGX · HA · FK'],['Dorin','K · H'],['Frascold','A · D · F · Q · S · Z']];
+const brands=[
+ ['Bitzer','آلمان','Ecoline · Octagon','سازنده کمپرسورهای سمی‌هرمتیک پیستونی، اسکرو و اسکرول؛ از رایج‌ترین برندها در سردخانه‌های صنعتی و تونل انجماد. سری Ecoline نسل فعلی و Octagon نسل قبلی کمپرسورهای پیستونی این برند است.'],
+ ['Copeland','آمریکا','Discus · Copelametic · Scroll ZB/ZF','کمپرسورهای سمی‌هرمتیک پیستونی سری Discus و Copelametic و کمپرسورهای اسکرول سری ZB و ZF؛ پرکاربرد در کندانسینگ یونیت و سردخانه‌های بالای صفر و زیر صفر.'],
+ ['Danfoss','دانمارک','MTZ · NTZ · SZ','کمپرسورهای هرمتیک پیستونی سری MTZ برای دمای متوسط، NTZ برای دمای پایین و اسکرول سری SZ؛ رایج در کندانسینگ یونیت سردخانه‌های کوچک و متوسط و چیلر.'],
+ ['Bock','آلمان','HG · HGX · HA · FK','کمپرسورهای سمی‌هرمتیک سری HG و HGX، سری HA برای دمای پایین و کمپرسورهای اپن تایپ سری FK؛ پرکاربرد در سردخانه و سیستم‌های سرمایشی حمل‌ونقل.'],
+ ['Dorin','ایتالیا','K · H','کمپرسورهای سمی‌هرمتیک پیستونی سری K و H برای سردخانه‌های بالای صفر و زیر صفر و تجهیزات سرمایش صنعتی.'],
+ ['Frascold','ایتالیا','A · D · F · Q · S · Z','کمپرسورهای سمی‌هرمتیک پیستونی در سری‌های مختلف و کمپرسورهای اسکرو؛ رایج در سردخانه‌های صنعتی، تونل انجماد و چیلر.']
+];
 const gases=['R22','R404A','R507A','R134a','R407C','R448A','R449A','R717 (NH3)'];
 const faq=[
  ['تعمیر به‌صرفه‌تر است یا خرید کمپرسور نو؟','پس از عیب‌یابی، هزینه تعمیر اعلام می‌شود تا با قیمت کمپرسور نو مقایسه کنید.'],
@@ -391,7 +400,7 @@ $('svc').innerHTML=services.map((s,i)=>links[s]?`<a href="${links[s]}.html"><i>$
 $('who').innerHTML=who.map(s=>`<span>${s}</span>`).join('');
 $('rules').innerHTML=rules.map(s=>`<li>${s}</li>`).join('');
 $('sg').innerHTML=signs.map(s=>`<div>${s}</div>`).join('');
-$('br').innerHTML=brands.map(b=>`<div dir="ltr"><i></i><span>${b[0]}<small>${b[1]}</small></span></div>`).join('');
+$('br').innerHTML=brands.map(b=>`<article><header><b dir="ltr">${b[0]}</b><em>${b[1]}</em></header><small dir="ltr">${b[2]}</small><p>${b[3]}</p></article>`).join('');
 $('gas').innerHTML=gases.map(g=>`<span>${g}</span>`).join('');
 $('qa').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 $('f').addEventListener('submit',e=>{
