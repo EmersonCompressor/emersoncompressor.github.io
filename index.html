@@ -256,15 +256,16 @@ header .btn{min-height:44px;padding:0 18px}
 
 <!-- ===== ماژول ۸: برندها ===== -->
 <style>
-#brands{padding:56px 0;border-bottom:1px solid var(--line)}
-#brands .wrap{display:flex;gap:20px 48px;align-items:center;flex-wrap:wrap}
-#brands h2{font-size:22px}
-.br{display:flex;flex-wrap:wrap;gap:12px 36px;font:700 21px/1.4 "Helvetica Neue",Arial,sans-serif;color:var(--mute)}
+#brands{padding:72px 0;background:var(--soft)}
+.br{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(min-width:760px){.br{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.br div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px 18px;display:flex;align-items:center;justify-content:center;gap:12px;font:600 19px/1.3 "Helvetica Neue",Arial,sans-serif;color:var(--ink);transition:border-color .2s}
+.br div:hover{border-color:var(--cu)}
+.br i{width:10px;height:10px;border-radius:2px;background:var(--cu);flex:none}
 </style>
 <section id="brands">
   <div class="wrap">
-    <h2>برندهای تحت پوشش</h2>
-    <div class="br" id="br" dir="ltr"></div>
+    <div class="head"><h2>برندهای تحت پوشش</h2></div>
+    <div class="br" id="br"></div>
   </div>
 </section>
 
@@ -382,7 +383,7 @@ $('svc').innerHTML=services.map((s,i)=>links[s]?`<a href="${links[s]}.html"><i>$
 $('who').innerHTML=who.map(s=>`<span>${s}</span>`).join('');
 $('rules').innerHTML=rules.map(s=>`<li>${s}</li>`).join('');
 $('sg').innerHTML=signs.map(s=>`<div>${s}</div>`).join('');
-$('br').innerHTML=brands.map(b=>`<span>${b}</span>`).join('');
+$('br').innerHTML=brands.map(b=>`<div dir="ltr"><i></i>${b}</div>`).join('');
 $('qa').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
