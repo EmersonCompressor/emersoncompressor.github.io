@@ -23,3 +23,4 @@
 - صفحات از روی `build.py` (در فضای کار Claude) ساخته می‌شوند؛ هر صفحه خدمت: عنوان، توضیح متا، canonical و داده ساختاریافته LocalBusiness/Service دارد.
 - هر صفحه یا مقاله جدید به `sitemap.xml` اضافه شود.
 - فونت Vazirmatn از پوشه `fonts/` بارگذاری می‌شود؛ منبع خارجی (CDN، Google Fonts) اضافه نشود.
+- تصویر سه‌بعدی بخش اصلی: `js/compressor3d.js` با three.js محلی (`js/three.module.min.js`)؛ اگر WebGL نباشد، تصویر SVG نمایش داده می‌شود.
