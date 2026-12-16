@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://emersoncompressor.github.io/sitemap.xml
